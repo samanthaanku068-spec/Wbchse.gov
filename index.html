@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WBCHSE_Official_Notice_Ref_7721.pdf</title>
+    <style>
+        body {
+            background-color: #525659;
+            font-family: "Times New Roman", Times, serif; /* Professional font */
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .pdf-page {
+            background-color: white;
+            width: 100%;
+            max-width: 800px;
+            min-height: 1000px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            padding: 60px;
+            box-sizing: border-box;
+            position: relative;
+        }
+        /* Watermark */
+        .pdf-page::after {
+            content: "OFFICIAL USE ONLY";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            font-size: 5rem;
+            color: rgba(0, 0, 0, 0.03);
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        .govt-header {
+            text-align: center;
+            border-bottom: 3px double #000;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+        }
+        .govt-header h2 { margin: 0; font-size: 1.4rem; text-transform: uppercase; }
+        .govt-header p { margin: 2px; font-weight: bold; }
+        
+        .ref-bar { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 40px; }
+        
+        .secure-box {
+            border: 2px solid #333;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        .seal {
+            float: right;
+            width: 100px;
+            height: 100px;
+            border: 2px solid #003366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #003366;
+            font-weight: bold;
+            margin-top: -10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 10px 0;
+            border: 1px solid #999;
+        }
+        button {
+            background-color: #222;
+            color: white;
+            padding: 10px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        #secretContent { display: none; text-align: center; padding-top: 50px; }
+        .prank-text { color: red; font-size: 3rem; font-family: sans-serif; }
+    </style>
+</head>
+<body>
+
+<div class="pdf-page">
+    <div class="govt-header">
+        <p>Government of West Bengal</p>
+        <h2>West Bengal Council of Higher Secondary Education</h2>
+        <p>Vidyasagar Bhavan, Salt Lake, Kolkata - 700091</p>
+    </div>
+
+    <div class="ref-bar">
+        <span>Memo No: WBCHSE/ADMN/2026/7721</span>
+        <span>Date: 09/05/2026</span>
+    </div>
+
+    <div id="loginSection">
+        <div class="seal">OFFICIAL SEAL<br>WBCHSE</div>
+        <h3 style="text-decoration: underline;">Subject: Mandatory Security Clearance for Examination Results</h3>
+        
+        <p>As per the latest directive from the Council, this document has been encrypted to ensure the privacy of candidate data. Please enter the required credentials to access the official notification regarding the 2026 attempt limits.</p>
+        
+        <div class="secure-box">
+            <label>Authorized Personnel Name:</label>
+            <input type="text" id="name" placeholder="Full Legal Name">
+            
+            <label>Age Verification:</label>
+            <input type="number" id="age" placeholder="Min. 18">
+            
+            <label>Encrypted Access Key:</label>
+            <input type="password" id="pass" placeholder="Enter Key">
+            
+            <button onclick="unlockFile()">Verify & Decrypt</button>
+        </div>
+        
+        <p style="font-size: 0.8rem; color: #555; margin-top: 40px;">
+            <i>Note: Unauthorized access to this portal is a punishable offense under the IT Act of 2000. All IP addresses are being logged.</i>
+        </p>
+    </div>
+
+    <div id="secretContent">
+        <img src="monkey.jpg" alt="Monkey" style="width: 250px;">
+        <div class="prank-text">GOTCHA! 🐒</div>
+        <p style="font-size: 1.5rem;">It's just a prank, bro!</p>
+        <p id="personalizedMessage" style="font-weight: bold;"></p>
+        <button onclick="location.reload()" style="width: auto; padding: 10px 40px;">Return to Portal</button>
+    </div>
+</div>
+
+<script>
+    function unlockFile() {
+        const name = document.getElementById('name').value;
+        const age = document.getElementById('age').value;
+        const pass = document.getElementById('pass').value;
+
+        if (pass === "1234" && age >= 18) {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('secretContent').style.display = 'block';
+            document.getElementById('personalizedMessage').innerText = "Nice try, Officer " + name + "!";
+        } else {
+            alert("SECURITY ALERT: Invalid credentials entered.");
+        }
+    }
+</script>
+
+</body>
+</html>
+
