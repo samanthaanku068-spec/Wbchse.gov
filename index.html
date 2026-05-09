@@ -111,10 +111,7 @@
             
             <label>Age Verification:</label>
             <input type="number" id="age" placeholder="Min. 18">
-            
-            <label>Encrypted Access Key:</label>
-            <input type="password" id="pass" placeholder="Enter Key">
-            
+
             <button onclick="unlockFile()">Verify & Decrypt</button>
         </div>
         
@@ -138,10 +135,10 @@
         const age = document.getElementById('age').value;
         const pass = document.getElementById('pass').value;
 
-        if (pass === "1234" && age >= 18) {
+        if (age >= 18) {
             document.getElementById('loginSection').style.display = 'none';
             document.getElementById('secretContent').style.display = 'block';
-            document.getElementById('personalizedMessage').innerText = "Nice try, Officer " + name + "!";
+            document.getElementById('personalizedMessage').innerText = "Nice try, student " + name + "!";
         } else {
             alert("SECURITY ALERT: Invalid credentials entered.");
         }
